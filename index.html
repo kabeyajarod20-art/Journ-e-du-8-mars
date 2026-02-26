@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Célèbrons tous le 8 Mars</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff4e8b,#8e44ad);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+    padding:20px;
+}
+
+/* Carte moderne */
+.container{
+    max-width:700px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease forwards;
+    opacity:0;
+}
+
+h1{
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+p{
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+#story{
+    min-height:140px;
+    margin-bottom:25px;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:white;
+    color:#8e44ad;
+    margin:10px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+/* Transition douce */
+.fade{
+    animation:fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Fleurs */
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f3c8c1c9f.mp3?filename=beautiful-piano-110624.mp3">
+</audio>
+
+<div class="container fade" id="content">
+
+    <div id="presentation">
+        <h1>🌸 Journée du 8 Mars 🌸</h1>
+        <p>Veux-tu découvrir l'histoire inspirante d'une femme courageuse ?</p>
+        <button onclick="startStory()">Oui</button>
+        <button onclick="showNo()">Non</button>
+    </div>
+
+</div>
+
+<script>
+
+const paragraphs = [
+"Je m'appelle Amina. Je suis née dans un petit village où les filles n'allaient pas toujours à l'école.",
+"Depuis mon enfance, je rêvais de devenir médecin pour aider les autres.",
+"Chaque jour, je marchais plusieurs kilomètres pour aller à l'école.",
+"Certains se moquaient de moi, mais je restais déterminée.",
+"Ma mère me disait toujours : 'Une femme forte ne baisse jamais les bras.'",
+"Je travaillais tard le soir pour réussir à l'école.",
+"Malgré les difficultés financières, je n'ai jamais abandonné.",
+"Mon institutrice croyait en moi et m'encourageait.",
+"Je suis devenue un exemple pour les autres élèves.",
+"Aujourd'hui, je suis fière de mon parcours.",
+"En ce 8 mars « Femme, tu es la force silencieuse qui soutient le monde, la lumière qui éclaire les générations et le courage qui transforme les rêves en réalité.» célébrons toutes les femmes du monde."
+];
+
+let index = 0;
+let typing = false;
+
+function transition(contentHTML){
+    const container = document.getElementById("content");
+    container.classList.remove("fade");
+    setTimeout(()=>{
+        container.innerHTML = contentHTML;
+        container.classList.add("fade");
+    },200);
+}
+
+function startStory(){
+    transition(`
+        <h1>🌸 L'Histoire d'Amina 🌸</h1><br><br><br>
+        <div id="story"></div>
+        <button onclick="nextParagraph()">Suivant</button>
+    `);
+}
+
+function showNo(){
+    transition(`
+        <h1>😢 Ce n'est pas gentil 😢</h1>
+        <p>Les femmes méritent le respect et la célébration.</p>
+        <button onclick="location.reload()">Revenir</button>
+    `);
+}
+
+function typeWriter(text, i = 0){
+    if(i < text.length){
+        document.getElementById("story").innerHTML += text.charAt(i);
+        setTimeout(()=> typeWriter(text, i + 1), 25);
+    }else{
+        typing = false;
+    }
+}
+
+function nextParagraph(){
+    if(typing) return;
+
+    if(index < paragraphs.length){
+        typing = true;
+        document.getElementById("story").innerHTML = "";
+        typeWriter(paragraphs[index]);
+        index++;
+    }else{
+        document.querySelector("button").innerHTML = "Fin 🌸";
+        document.querySelector("button").disabled = true;
+    }
+}
+
+/* Fleurs animées */
+function createFlower(){
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (4 + Math.random() * 4) + "s";
+    flower.style.fontSize = (20 + Math.random() * 25) + "px";
+    document.body.appendChild(flower);
+    setTimeout(()=> flower.remove(),8000);
+}
+setInterval(createFlower,400);
+
+</script>
+
+</body>
+</html>
